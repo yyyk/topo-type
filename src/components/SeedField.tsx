@@ -1,0 +1,49 @@
+import { Dices } from "lucide-react"
+import { Hint } from "@/components/Hint"
+import { NumberInput } from "@/components/NumberInput"
+import { Button } from "@/components/ui/button"
+import type { SetDoc } from "@/hooks/useDocument"
+import type { Doc } from "@/state/document"
+
+/** The seed range: the field's, and what Shuffle picks from */
+export const MAX_SEED = 9999
+
+/** The terrain's seed, and a button to shuffle it. */
+export function SeedField({ doc, setDoc }: { doc: Doc; setDoc: SetDoc }) {
+  return (
+    <div className="flex items-center gap-1">
+      <div className="min-w-0 flex-1">
+        <NumberInput
+          label="Seed"
+          value={doc.terrain.seed}
+          min={0}
+          max={MAX_SEED}
+          onChange={(v) =>
+            setDoc((d) => ({ ...d, terrain: { ...d.terrain, seed: v } }))
+          }
+        />
+      </div>
+      <Hint label="Shuffle seed">
+        <Button
+          variant="outline"
+          size="icon-sm"
+          aria-label="Shuffle seed"
+          onClick={() =>
+            setDoc(
+              (d) => ({
+                ...d,
+                terrain: {
+                  ...d.terrain,
+                  seed: Math.floor(Math.random() * (MAX_SEED + 1)),
+                },
+              }),
+              false,
+            )
+          }
+        >
+          <Dices />
+        </Button>
+      </Hint>
+    </div>
+  )
+}
